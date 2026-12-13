@@ -1,10 +1,14 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
+from pathlib import Path
+
+
+DATA_FILE = Path(__file__).resolve().parent / "fcc-forum-pageviews.csv"
 
 # Import data (Make sure to parse dates and set index column to 'date')
 df = pd.read_csv(
-    "fcc-forum-pageviews.csv",
+    DATA_FILE,
     parse_dates=["date"],
     index_col="date",
 )
@@ -111,3 +115,9 @@ def draw_box_plot():
     # Save image and return fig (don't change this part)
     fig.savefig("box_plot.png")
     return fig
+
+
+if __name__ == "__main__":
+    draw_line_plot()
+    draw_bar_plot()
+    draw_box_plot()

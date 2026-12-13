@@ -2,11 +2,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy.stats import linregress
+from pathlib import Path
+
+
+DATA_FILE = Path(__file__).resolve().parent / "epa-sea-level.csv"
 
 
 def draw_plot():
     # Read data from file
-    df = pd.read_csv("epa-sea-level.csv")
+    df = pd.read_csv(DATA_FILE)
 
     # Create scatter plot
     fig, ax = plt.subplots(figsize=(12, 6))
@@ -42,3 +46,7 @@ def draw_plot():
     # Save plot and return data for testing (DO NOT MODIFY)
     plt.savefig("sea_level_plot.png")
     return plt.gca()
+
+
+if __name__ == "__main__":
+    draw_plot()

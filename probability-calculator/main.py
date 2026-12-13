@@ -40,3 +40,14 @@ def experiment(hat, expected_balls, num_balls_drawn, num_experiments):
             successes += 1
 
     return successes / num_experiments
+
+
+if __name__ == "__main__":
+    example_hat = Hat(black=6, red=4, green=3)
+    probability = experiment(
+        hat=example_hat,
+        expected_balls={"red": 2, "green": 1},
+        num_balls_drawn=5,
+        num_experiments=1000,
+    )
+    print(f"Estimated probability: {probability:.4f}")

@@ -2,9 +2,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import seaborn as sns
+from pathlib import Path
+
+
+DATA_FILE = Path(__file__).resolve().parent / "medical_examination.csv"
 
 # 1. Import the data from medical_examination.csv and assign it to the df variable.
-df = pd.read_csv("medical_examination.csv")
+df = pd.read_csv(DATA_FILE)
 
 # 2. Add an overweight column (BMI > 25 -> 1, else 0).
 bmi = df["weight"] / ((df["height"] / 100) ** 2)
@@ -87,3 +91,8 @@ def draw_heat_map():
     # 16. Do not modify the next two lines.
     fig.savefig("heatmap.png")
     return fig
+
+
+if __name__ == "__main__":
+    draw_cat_plot()
+    draw_heat_map()
